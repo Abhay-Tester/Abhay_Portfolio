@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abhay Toriya QA Portfolio</title>
+    <script>
+      // Pre-emptively ensure FormData prototype keys exist to prevent formdata-polyfill from executing and crashing on read-only fetch
+      (function() {
+        try {
+          if (typeof window !== "undefined") {
+            if (typeof window.FormData === "undefined") {
+              window.FormData = class FormData {};
+            }
+            if (window.FormData.prototype) {
+              if (!window.FormData.prototype.keys) {
+                window.FormData.prototype.keys = function* () {};
+              }
+              if (!window.FormData.prototype.entries) {
+                window.FormData.prototype.entries = function* () {};
+              }
+              if (!window.FormData.prototype.values) {
+                window.FormData.prototype.values = function* () {};
+              }
+              if (!window.FormData.prototype.forEach) {
+                window.FormData.prototype.forEach = function(cb, thisArg) {
+                  for (var key of this.keys()) {
+                    cb.call(thisArg, this.get(key), key, this);
+                  }
+                };
+              }
+            }
+          }
+        } catch (e) {
+          console.warn("Pre-emptive FormData polyfill patch failed:", e);
+        }
+      })();
+
+      // Polyfill/Intercept fetch setter to bypass read-only fetch getter error in sandboxed environment
+      (function() {
+        try {
+          var customFetch = null;
+          var originalFetch = window.fetch;
+
+          function patchObject(obj) {
+            try {
+              if (!obj) return;
+              var desc = Object.getOwnPropertyDescriptor(obj, 'fetch');
+              if (!desc || desc.configurable) {
+                Object.defineProperty(obj, 'fetch', {
+                  configurable: true,
+                  enumerable: true,
+                  get: function() {
+                    return customFetch || originalFetch;
+                  },
+                  set: function(val) {
+                    customFetch = val;
+                  }
+                });
+              }
+            } catch (e) {
+              // Ignore error for this object
+            }
+          }
+
+          // Try patching at different levels of the prototype chain
+          patchObject(window);
+          if (typeof Window !== 'undefined' && Window.prototype) {
+            patchObject(Window.prototype);
+          }
+          patchObject(globalThis);
+          patchObject(self);
+        } catch (e) {
+          console.warn("Pre-emptive fetch setter patch failed:", e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

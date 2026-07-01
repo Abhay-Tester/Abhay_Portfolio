@@ -1,4 +1,6 @@
 import { Project, SkillCategory, ExperienceItem, Certification, Testimonial, BlogPost } from "./types";
+import orchidPhoto from "./assetss/image/orchid.jpg";
+import richPhoto from "./assetss/image/rich.jpg";
 
 export const PERSONAL_INFO = {
   name: "Abhay S. Toriya",
@@ -324,7 +326,7 @@ export const TESTIMONIALS: Testimonial[] = [
   role: "Entrepreneur | Software Engineering, Entrepreneurship",
   company: "Client",
   text: "I had the chance to work with Abhay on a telemedicine platform, and his performance was outstanding. He quickly understood project requirements, handled complex features with ease, ensured smooth integrations, and consistently delivered high-quality work on time. His professionalism, problem-solving skills, and collaborative approach made a significant contribution to the project's success. I highly recommend Abhay to any team looking for a skilled and committed software professional.",
-  avatarUrl: "src/assetss/image/orchid.jpg"
+  avatarUrl: orchidPhoto
 },
 {
   id: "test-2",
@@ -332,7 +334,7 @@ export const TESTIMONIALS: Testimonial[] = [
   role: "Senior Technical Support Engineer | TS/SCI",
   company: "Client",
   text: "I highly recommend Abhay for software quality assurance. He was instrumental in ensuring our application was thoroughly tested across multiple platforms. His attention to detail is exceptional, and his commitment to delivering a reliable, high-quality product truly stands out. Abhay is meticulous, dependable, and dedicated to excellence in every aspect of testing.",
-  avatarUrl: "src/assetss/image/rich.jpg"
+  avatarUrl: richPhoto
 },
 {
   id: "test-3",

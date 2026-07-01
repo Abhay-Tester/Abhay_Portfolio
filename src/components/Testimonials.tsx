@@ -1,6 +1,8 @@
 import { Quote, MessageSquareQuote } from "lucide-react";
 import { motion } from "motion/react";
 import { TESTIMONIALS } from "../data";
+import orchidPhoto from "./assetss/image/orchid.jpg";
+import richPhoto from "./assetss/image/rich.jpg";
 
 export default function Testimonials() {
   return (

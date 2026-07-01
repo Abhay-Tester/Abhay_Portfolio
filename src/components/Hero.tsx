@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ArrowRight, Terminal, Cpu, FileText, CheckCircle2, AlertTriangle, Play, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { PERSONAL_INFO } from "../data";
+import abhayPhoto from "../assetss/image/Abhay_Toriya.png";
 
 interface HeroProps {
   onNavClick: (elementId: string) => void;
@@ -238,12 +239,7 @@ export default function Hero({ onNavClick, onOpenChat }: HeroProps) {
               <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start text-left relative z-10">
                 {/* Image Wrapper */}
                 <div className="relative shrink-0 w-36 h-36 sm:w-44 sm:h-44 rounded-xl overflow-hidden border-2 border-white/10 group-hover:border-indigo-500/40 transition-colors shadow-lg">
-                  <img
-                    src="src/assetss/image/Abhay_Toriya.png"
-                    alt="Abhay S. Toriya"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
-                    referrerPolicy="no-referrer"
-                  />
+                  <img src={abhayPhoto} alt="Abhay S. Toriya" />
                   <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded bg-slate-950/80 backdrop-blur-sm border border-emerald-500/30 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span className="font-mono text-[8px] text-emerald-400 font-semibold uppercase tracking-wider">Active</span>
